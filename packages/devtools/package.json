@@ -1,0 +1,15 @@
+{
+	"name": "@nativescript/devtools",
+	"version": "0.0.2-next.17",
+	"private": true,
+	"files": [
+		"./dist/"
+	],
+	"main": "./dist/index",
+	"scripts": {
+		"prepack": "tsc || echo ok"
+	},
+	"devDependencies": {
+		"@nativescript/core": "9.0.14-next.1"
+	}
+}
