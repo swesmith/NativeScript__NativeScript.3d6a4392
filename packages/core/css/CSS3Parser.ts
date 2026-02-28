@@ -661,37 +661,37 @@ export class CSS3Parser {
 	 * 5.4.8. Consume a function
 	 * https://www.w3.org/TR/css-syntax-3/#consume-a-function
 	 */
-	private consumeAFunction(name: string): InputToken {
-		const start = this.nextInputCodePointIndex;
-		const funcToken: FunctionToken = {
-			type: TokenObjectType.function,
-			name,
-			text: undefined,
-			components: [],
-		};
-		do {
-			if (this.nextInputCodePointIndex >= this.text.length) {
-				funcToken.text = name + '(' + this.text.substring(start);
+ private consumeAFunction(name: string): InputToken {
+ 	const start = this.nextInputCodePointIndex;
+ 	const funcToken: FunctionToken = {
+ 		type: TokenObjectType.function,
+ 		name,
+ 		text: undefined,
+ 		components: [],
+ 	};
+ 	do {
+ 		if (this.nextInputCodePointIndex >= this.text.length) {
+ 			funcToken.text = name + '(' + this.text.substring(start);
 
-				return funcToken;
-			}
-			const nextInputToken = this.text[this.nextInputCodePointIndex];
-			switch (nextInputToken) {
-				case ')': {
-					this.nextInputCodePointIndex++;
-					const end = this.nextInputCodePointIndex;
-					funcToken.text = name + '(' + this.text.substring(start, end);
+ 			return funcToken;
+ 		}
+ 		const nextInputToken = this.text[this.nextInputCodePointIndex];
+ 		switch (nextInputToken) {
+ 			case ')': {
+ 				this.nextInputCodePointIndex++;
+ 				const end = this.nextInputCodePointIndex;
+ 				funcToken.text = '(' + this.text.substring(start, end);
 
-					return funcToken;
-				}
-				default: {
-					const component = this.consumeAComponentValue();
-					if (component) {
-						funcToken.components.push(component);
-					}
-				}
-				// TODO: Else we won't advance
-			}
-		} while (true);
-	}
+ 				return funcToken;
+ 			}
+ 			default: {
+ 				const component = this.consumeAComponentValue();
+ 				if (component) {
+ 					funcToken.components.push(component);
+ 				}
+ 			}
+ 			// TODO: Else we won't advance
+ 		}
+ 	} while (true);
+ }
 }
