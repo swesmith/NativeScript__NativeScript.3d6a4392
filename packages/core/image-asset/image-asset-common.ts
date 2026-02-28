@@ -53,8 +53,7 @@ function normalizeImageAssetOptions(options: ImageAssetOptions): ImageAssetOptio
 	const normalized = options ? { ...options } : ({} as ImageAssetOptions);
 	// Coerce potential string values to positive integers; fallback to 0
 	// to trigger default sizing downstream
-	(normalized as any).width = toPositiveInt((options as any)?.width);
-	(normalized as any).height = toPositiveInt((options as any)?.height);
+		(normalized as any).height = toPositiveInt((options as any)?.height);
 	if (typeof normalized.keepAspectRatio !== 'boolean') {
 		normalized.keepAspectRatio = true;
 	}
