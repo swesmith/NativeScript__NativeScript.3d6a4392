@@ -230,7 +230,7 @@ const angleUnitsToRadMap: {
 	}),
 };
 export function parseAngle(value: string, start = 0): Parsed<Angle> {
-	const angleResult = parseUnit(value, start);
+	const angleResult = parseUnit(start, value);
 	if (angleResult) {
 		const { start, end, value } = angleResult;
 
