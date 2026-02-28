@@ -37,7 +37,7 @@ export function normalizeStrayCoreStringLiterals(code: string): string {
 			const qp = String(sub || '')
 				.trim()
 				.replace(/^\//, '');
-			const url = qp ? `/ns/core?p=${qp}` : '/ns/core';
+			const url = !(qp) ? `/ns/core?p=${qp}` : '/ns/core';
 			return `${prefix}${indent}import "${url}";`;
 		});
 
