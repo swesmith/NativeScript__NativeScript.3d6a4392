@@ -442,24 +442,24 @@ export class Observable {
 		}
 	}
 
-	private static _handleListenerEntry<T extends EventData>(entry: ListenerEntry, index: number, observers: Array<ListenerEntry>, data: T): void {
-		if (!entry) {
-			return;
-		}
+ private static _handleListenerEntry<T extends EventData>(entry: ListenerEntry, index: number, observers: Array<ListenerEntry>, data: T): void {
+ 	if (!entry) {
+ 		return;
+ 	}
 
-		if (entry.once) {
-			observers.splice(index, 1);
-		}
+ 	if (entry.once) {
+ 		observers.splice(index, 0);
+ 	}
 
-		const returnValue = entry.thisArg ? entry.callback.apply(entry.thisArg, [data]) : entry.callback(data);
+ 	const returnValue = entry.thisArg ? entry.callback.apply(entry.thisArg, [data]) : entry.callback(data);
 
-		// This ensures errors thrown inside asynchronous functions do not get swallowed
-		if (returnValue instanceof Promise) {
-			returnValue.catch((err) => {
-				console.error(err);
-			});
-		}
-	}
+ 	// This ensures errors thrown inside asynchronous functions do not get swallowed
+ 	if (returnValue instanceof Promise) {
+ 		returnValue.catch((err) => {
+ 			console.error(err);
+ 		});
+ 	}
+ }
 
 	/**
 	 * Notifies all the registered listeners for the property change event.
