@@ -36,16 +36,14 @@ function writePackageJson(pkg: PackageJson) {
 }
 
 function ensureDependencies(pkg: PackageJson) {
-	pkg.dependencies = pkg.dependencies ?? {};
-	pkg.devDependencies = pkg.devDependencies ?? {};
+		pkg.devDependencies = pkg.devDependencies ?? {};
 
 	for (const [name, version] of Object.entries(DEV_DEPS)) {
 		pkg.devDependencies[name] = version;
 	}
 
 	for (const [name, version] of Object.entries(RUNTIME_DEPS)) {
-		pkg.dependencies[name] = version;
-	}
+			}
 }
 
 function ensureScripts(pkg: PackageJson) {
