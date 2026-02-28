@@ -478,83 +478,72 @@ export class XmlParser {
 	 * @param onError The callback to execute when a parser error occurs. The 'error' parameter contains the error.
 	 * @param processNamespaces Specifies whether namespaces should be processed.
 	 */
-	constructor(onEvent: (event: ParserEvent) => void, onError?: (error: Error, position: Position) => void, processNamespaces?: boolean) {
-		this._processNamespaces = processNamespaces;
-		this._parser = new EasySAXParser();
+ constructor(onEvent: (event: ParserEvent) => void, onError?: (error: Error, position: Position) => void, processNamespaces?: boolean) {
+ 	this._processNamespaces = processNamespaces;
+ 	this._parser = new EasySAXParser();
 
-		const that = this;
-		this._parser.on('startNode', function (elem, attr, uq, tagend, str, pos) {
-			let attributes = attr();
+ 	const that = this;
+ 	this._parser.on('startNode', function (elem, attr, uq, tagend, str, pos) {
+ 		let attributes = attr();
 
-			if (attributes === true) {
-				//HACK: For some reason easysax returns the true literal when an element has no attributes.
-				attributes = undefined;
-			}
+ 		if (attributes === true) {
+ 			//HACK: For some reason easysax returns the true literal when an element has no attributes.
+ 			attributes = undefined;
+ 		}
 
-			if (attributes) {
-				for (const key in attributes) {
-					if (attributes.hasOwnProperty(key)) {
-						// Convert entities such as &gt; to >
-						attributes[key] = XmlParser._dereferenceEntities(attributes[key]);
-					}
-				}
-			}
+ 		if (attributes) {
+ 			for (const key in attributes) {
+				
+ 			}
+ 		}
 
-			let prefix = undefined;
-			let namespace = undefined;
-			let name = elem;
+ 		let prefix = undefined;
+ 		let namespace = undefined;
+ 		let name = elem;
 
-			if (that._processNamespaces) {
-				const stackEntry = XmlParser._getNamespacesStackEntry(attributes);
-				that._namespaceStack.push(stackEntry);
+		
 
-				const resolved = that._resolveNamespace(name);
-				prefix = resolved.prefix;
-				namespace = resolved.namespace;
-				name = resolved.name;
-			}
+ 		onEvent(new ParserEvent(ParserEventType.StartElement, pos(), prefix, namespace, name, attributes, undefined));
+ 	});
 
-			onEvent(new ParserEvent(ParserEventType.StartElement, pos(), prefix, namespace, name, attributes, undefined));
-		});
+ 	this._parser.on('textNode', function (text, uq, pos) {
+ 		const data = uq(XmlParser._dereferenceEntities(text)); // Decode entity references such as &lt; and &gt;
+ 		onEvent(new ParserEvent(ParserEventType.Text, pos(), undefined, undefined, undefined, undefined, data));
+ 	});
 
-		this._parser.on('textNode', function (text, uq, pos) {
-			const data = uq(XmlParser._dereferenceEntities(text)); // Decode entity references such as &lt; and &gt;
-			onEvent(new ParserEvent(ParserEventType.Text, pos(), undefined, undefined, undefined, undefined, data));
-		});
+ 	this._parser.on('endNode', function (elem, uq, tagstart, str, pos) {
+ 		let prefix = undefined;
+ 		let namespace = undefined;
+ 		let name = elem;
 
-		this._parser.on('endNode', function (elem, uq, tagstart, str, pos) {
-			let prefix = undefined;
-			let namespace = undefined;
-			let name = elem;
+ 		if (that._processNamespaces) {
+ 			const resolved = that._resolveNamespace(name);
+ 			prefix = resolved.prefix;
+ 			namespace = resolved.namespace;
+ 			name = resolved.name;
+ 		}
 
-			if (that._processNamespaces) {
-				const resolved = that._resolveNamespace(name);
-				prefix = resolved.prefix;
-				namespace = resolved.namespace;
-				name = resolved.name;
-			}
+ 		onEvent(new ParserEvent(ParserEventType.EndElement, pos(), prefix, namespace, name, undefined, undefined));
 
-			onEvent(new ParserEvent(ParserEventType.EndElement, pos(), prefix, namespace, name, undefined, undefined));
+ 		if (that._processNamespaces) {
+ 			that._namespaceStack.pop();
+ 		}
+ 	});
 
-			if (that._processNamespaces) {
-				that._namespaceStack.pop();
-			}
-		});
+ 	this._parser.on('cdata', function (data, res, pos) {
+ 		onEvent(new ParserEvent(ParserEventType.CDATA, pos(), undefined, undefined, undefined, undefined, data));
+ 	});
 
-		this._parser.on('cdata', function (data, res, pos) {
-			onEvent(new ParserEvent(ParserEventType.CDATA, pos(), undefined, undefined, undefined, undefined, data));
-		});
+ 	this._parser.on('comment', function (text, uq, pos) {
+ 		onEvent(new ParserEvent(ParserEventType.Comment, pos(), undefined, undefined, undefined, undefined, text));
+ 	});
 
-		this._parser.on('comment', function (text, uq, pos) {
-			onEvent(new ParserEvent(ParserEventType.Comment, pos(), undefined, undefined, undefined, undefined, text));
-		});
-
-		if (onError) {
-			this._parser.on('error', function (msg, pos) {
-				onError(new Error(msg), pos());
-			});
-		}
-	}
+ 	if (onError) {
+ 		this._parser.on('error', function (msg, pos) {
+ 			onError(new Error(msg), pos());
+ 		});
+ 	}
+ }
 
 	public get angularSyntax(): boolean {
 		return this._parser.angularSyntax;
