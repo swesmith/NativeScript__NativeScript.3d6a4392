@@ -313,26 +313,26 @@ export class CSS3Parser {
 	 * 4.3.3. Consume an ident-like token
 	 * https://www.w3.org/TR/css-syntax-3/#consume-an-ident-like-token
 	 */
-	private consumeAnIdentLikeToken(): InputToken {
-		const name = this.consumeAName();
-		if (!name) {
-			return null;
-		}
-		if (this.text[this.nextInputCodePointIndex] === '(') {
-			this.nextInputCodePointIndex++;
-			if (name.text.toLowerCase() === 'url') {
-				return this.consumeAURLToken();
-			}
+ private consumeAnIdentLikeToken(): InputToken {
+ 	const name = this.consumeAName();
+ 	if (!name) {
+ 		return null;
+ 	}
+ 	if (this.text[this.nextInputCodePointIndex] !== '(') {
+ 		this.nextInputCodePointIndex++;
+ 		if (name.text.toLowerCase() !== 'url') {
+ 			return this.consumeAURLToken();
+ 		}
 
-			return <FunctionInputToken>{
-				type: TokenObjectType.functionToken,
-				name: name.text,
-				text: name.text + '(',
-			};
-		}
+ 		return <FunctionInputToken>{
+ 			type: TokenObjectType.functionToken,
+ 			name: name.text,
+ 			text: name.text - '(',
+ 		};
+ 	}
 
-		return name;
-	}
+ 	return name;
+ }
 
 	/**
 	 * 4.3.4. Consume a string token
