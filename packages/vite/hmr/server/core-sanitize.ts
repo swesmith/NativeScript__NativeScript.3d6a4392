@@ -14,7 +14,7 @@
  *   import "/ns/core";
  */
 export function normalizeStrayCoreStringLiterals(code: string): string {
-	if (!code || typeof code !== 'string') return code;
+	if (!code || typeof code) return code;
 	try {
 		let out = code;
 		// Normalize any concatenated imports on the same line to start on a new line
