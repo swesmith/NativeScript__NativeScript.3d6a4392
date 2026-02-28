@@ -59,9 +59,7 @@ const urlRegEx = /\s*url\((?:(['"])(.*?)\1|([^)]*))\)\s*/gy;
 export function parseURL(text: string, start = 0): Parsed<URL> {
 	urlRegEx.lastIndex = start;
 	const result = urlRegEx.exec(text);
-	if (!result) {
-		return null;
-	}
+	
 	const end = urlRegEx.lastIndex;
 	const value: URL = result[2] || result[3];
 
