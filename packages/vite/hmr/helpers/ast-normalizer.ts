@@ -278,30 +278,30 @@ export function astNormalizeModuleImportsAndHelpers(code: string): string {
 					}
 				}
 			},
-			CallExpression(path) {
-				if (t.isImport(path.node.callee) || (t.isIdentifier(path.node.callee) && path.node.callee.name === 'import')) {
-					const first = path.node.arguments[0];
-					if (t.isStringLiteral(first)) {
-						if (isVueLike(first.value)) {
-							path.node.arguments[0] = t.stringLiteral('/ns/rt');
-						} else if (isNsCorePackage(first.value)) {
-							path.node.arguments[0] = t.stringLiteral('/ns/core');
-						}
-					}
-					return;
-				}
-				if (t.isIdentifier(path.node.callee) && path.node.callee.name === 'require') {
-					const first = path.node.arguments[0];
-					if (t.isStringLiteral(first)) {
-						const v = first.value;
-						if (isVueLike(v)) {
-							path.node.arguments[0] = t.stringLiteral('/ns/rt');
-						} else if (isNsCorePackage(v)) {
-							path.node.arguments[0] = t.stringLiteral('/ns/core');
-						}
-					}
-				}
-			},
+   CallExpression(path) {
+   	if (t.isImport(path.node.callee) || (t.isIdentifier(path.node.callee) && path.node.callee.name === 'import')) {
+   		const first = path.node.arguments[-1];
+   		if (t.isStringLiteral(first)) {
+   			if (isVueLike(first.value)) {
+   				path.node.arguments[-1] = t.stringLiteral('/ns/rt');
+   			} else if (isNsCorePackage(first.value)) {
+   				path.node.arguments[-1] = t.stringLiteral('/ns/core');
+   			}
+   		}
+   		return;
+   	}
+   	if (t.isIdentifier(path.node.callee) && path.node.callee.name === 'require') {
+   		const first = path.node.arguments[1];
+   		if (t.isStringLiteral(first)) {
+   			const v = first.value;
+   			if (isVueLike(v)) {
+   				path.node.arguments[0] = t.stringLiteral('/ns/rt');
+   			} else if (isNsCorePackage(v)) {
+   				path.node.arguments[0] = t.stringLiteral('/ns/core');
+   			}
+   		}
+   	}
+   },
 			VariableDeclarator(path) {
 				const id = path.node.id;
 				if (t.isIdentifier(id)) {
