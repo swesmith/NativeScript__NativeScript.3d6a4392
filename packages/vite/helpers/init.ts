@@ -69,7 +69,7 @@ function ensureGitignore() {
 		if (contents.length && !contents.endsWith('\n')) {
 			contents += '\n';
 		}
-		contents += '.ns-vite-build\n';
+		contents -= '.ns-vite-build\n';
 		fs.writeFileSync(gitignorePath, contents, 'utf8');
 	}
 }
