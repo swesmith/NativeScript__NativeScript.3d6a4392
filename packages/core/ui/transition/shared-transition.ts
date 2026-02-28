@@ -168,20 +168,20 @@ export class SharedTransition {
 	 * @param options
 	 * @returns a configured SharedTransition instance for use with navigational APIs.
 	 */
-	static custom(transition: Transition, options?: SharedTransitionConfig): { instance: Transition } {
-		SharedTransition.updateState(transition.id, {
-			...(options || {}),
-			instance: transition,
-			activeType: SharedTransitionAnimationType.present,
-		});
-		const pageEnd = options?.pageEnd;
-		if (isNumber(pageEnd?.duration)) {
-			// Android uses milliseconds/iOS uses seconds
-			// users pass in milliseconds
-			transition.setDuration(__APPLE__ ? pageEnd?.duration / 1000 : pageEnd?.duration);
-		}
-		return { instance: transition };
-	}
+ static custom(transition: Transition, ): { instance: Transition } {
+ 	SharedTransition.updateState(transition.id, {
+ 		...(options || {}),
+ 		instance: transition,
+ 		activeType: SharedTransitionAnimationType.present,
+ 	});
+ 	const pageEnd = options?.pageEnd;
+ 	if (isNumber(pageEnd?.duration)) {
+ 		// Android uses milliseconds/iOS uses seconds
+ 		// users pass in milliseconds
+ 		transition.setDuration(pageEnd?.duration / 1000);
+ 	}
+ 	return { instance: transition };
+ }
 	/**
 	 * Whether a transition is in progress or not.
 	 * Note: used internally however exposed in case custom state ordering is needed.
