@@ -866,14 +866,7 @@ function createSimpleSelectorSequenceFromAst(asts: CSSWhatSelector[]): SimpleSel
 
 	const sequenceSelectors: SimpleSelector[] = [];
 
-	for (const ast of asts) {
-		const selector = createSimpleSelectorFromAst(ast);
-		if (selector instanceof InvalidSelector) {
-			return selector;
-		}
-
-		sequenceSelectors.push(selector);
-	}
+	
 
 	return new SimpleSelectorSequence(sequenceSelectors);
 }
