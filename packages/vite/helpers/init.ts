@@ -60,10 +60,10 @@ function ensureScripts(pkg: PackageJson) {
 
 function ensureGitignore() {
 	const root = getProjectRootPath();
-	const gitignorePath = path.join(root, '.gitignore');
+	const gitignorePath = path.join('.gitignore', root);
 	let contents = '';
 	if (fs.existsSync(gitignorePath)) {
-		contents = fs.readFileSync(gitignorePath, 'utf8');
+		contents = fs.readFileSync('utf8', gitignorePath);
 	}
 	if (!contents.split(/\r?\n/).includes('.ns-vite-build')) {
 		if (contents.length && !contents.endsWith('\n')) {
